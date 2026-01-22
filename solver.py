@@ -8,28 +8,19 @@ import pandas as pd
 import math
 
 def select_difficulty():
-    """Prompt user for difficulty level and return the corresponding CSV filename.
-    
-    Returns:
-        str: Path to the difficulty CSV file ('easy', 'medium', or 'hard')
-             Returns empty string if invalid input
-    
-    Note:
-        This function is interactive and requires user input.
-    """
-    df = ""
-    level = input("Select difficulty level (easy, medium, hard): ").strip().lower()
-    if level == "easy" or level == "e":
-        df = "Difficulties/easy_countries.csv"
-    elif level == "medium" or level == "m":
-        df = "Difficulties/medium_countries.csv"
-    elif level == "hard" or level == "h":
-        df = "Difficulties/hard_countries.csv"
-    else:
-        print("Invalid difficulty level. try again.")
-        return True
-    
-    return df
+    """Prompt until a valid difficulty is chosen and return the CSV path."""
+
+    while True:
+        level = input("Select difficulty level - Easy (E), Medium (M), Hard (H): ").strip().lower()
+
+        if level == "easy" or level == "e":
+            return "Difficulties/easy_countries.csv"
+        if level == "medium" or level == "m":
+            return "Difficulties/medium_countries.csv"
+        if level == "hard" or level == "h":
+            return "Difficulties/hard_countries.csv"
+
+        print("Invalid difficulty level. Please choose Easy, Medium, or Hard.")
 
 def countries_df(df):
     """Load country data from CSV and return as dictionary.

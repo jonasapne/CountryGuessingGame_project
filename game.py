@@ -23,6 +23,7 @@ Difficulty levels:
 - Hard: All UN countries
 
 you can type 'list' to see all countries in the selected difficulty level.
+Type 'quit' or 'exit' to leave the game at any time.
 
 Good luck!
 """
